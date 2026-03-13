@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Acceso Institucional</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card text-center">
+        <h2 class="fw-bold text-primary mb-3">Bienvenido</h2>
+        <p class="text-muted mb-4">Sistema de Control Escolar</p>
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="alert alert-danger py-2 mb-4" role="alert">
+                Usuario o contraseña incorrectos. Intenta de nuevo.
+            </div>
+            {% endif %}
+            <div class="mb-3 text-start">
+                <label class="fw-bold">Usuario</label>
+                <input type="text" name="username" class="form-control form-control-lg" placeholder="Usuario..."
+                    required>
+            </div>
+            <div class="mb-4 text-start">
+                <label class="fw-bold">Contraseña</label>
+                <input type="password" name="password" class="form-control form-control-lg" placeholder="••••••"
+                    required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-lg">INGRESAR</button>
+        </form>
+    </div>
+</body>

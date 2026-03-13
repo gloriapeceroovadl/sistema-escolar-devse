@@ -1,0 +1,38 @@
+{% extends 'institucional/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h2 class="fw-bold text-primary"><i class="fas fa-bullhorn me-2"></i> Tablero de Avisos Institucionales</h2>
+        <p class="text-muted">Mantente al día con las últimas notificaciones.</p>
+    </div>
+
+    <div class="col-md-10 offset-md-1">
+        {% for aviso in avisos %}
+        <div class="card card-pro mb-4 border-start border-primary border-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h4 class="fw-bold mb-0">{{ aviso.titulo }}</h4>
+                    <span class="badge bg-light text-dark border"><i class="far fa-clock"></i> {{
+                        aviso.fecha_publicacion|date:"d M Y" }}</span>
+                </div>
+                <h6 class="text-muted mb-3">
+                    Publicado por: {{ aviso.autor.first_name }} {{ aviso.autor.last_name }}
+                    {% if aviso.grupo_destino %}
+                    <span class="badge bg-info ms-2">Para: {{ aviso.grupo_destino.nombre }}</span>
+                    {% else %}
+                    <span class="badge bg-secondary ms-2">Aviso General</span>
+                    {% endif %}
+                </h6>
+                <p class="mb-0 fs-5">{{ aviso.contenido }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-5">
+            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">No hay avisos nuevos en este momento.</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
